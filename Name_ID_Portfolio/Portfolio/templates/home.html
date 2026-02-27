@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - My Portfolio{% endblock %}
+
+{% block content %}
+<section class="hero" style="text-align: center; padding: 6rem 0;">
+    <h1 style="font-size: 4rem; margin-bottom: 1rem; color: white;">Building Digital <span
+            style="color: var(--primary);">Experiences</span></h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto 2.5rem;">
+        Full-stack developer specializing in building exceptional digital products, apps, and everything in between.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="{% url 'contact' %}" class="btn" style="border: 1px solid var(--border);">Get In Touch</a>
+    </div>
+</section>
+
+<section id="projects" style="padding: 4rem 0;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 3rem; text-align: center;">Featured Projects</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+        {% for project in projects %}
+        <div class="project-card"
+            style="background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid var(--border);">
+            {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}"
+                style="width: 100%; height: 200px; object-fit: cover;">
+            {% else %}
+            <div
+                style="width: 100%; height: 200px; background: #334155; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+                No Image
+            </div>
+            {% endif %}
+            <div style="padding: 1.5rem;">
+                <h3 style="margin-bottom: 0.5rem; color: white;">{{ project.title }}</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                    {{ project.description|truncatewords:20 }}
+                </p>
+                {% if project.link %}
+                <a href="{{ project.link }}" class="btn"
+                    style="padding: 0.4rem 1rem; background: rgba(99, 102, 241, 0.1); color: var(--primary); border: 1px solid var(--primary);">
+                    View Project
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p style="color: var(--text-muted); grid-column: 1/-1; text-align: center;">No projects added yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section
+    style="padding: 4rem 0; background: rgba(30, 41, 59, 0.4); margin: 0 -5%; padding: 4rem 5%; border-radius: 40px;">
+    <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem;">
+        <div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Technical <span
+                    style="color: var(--primary);">Skills</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">A summary of my proficiency in various programming
+                languages and tools.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+                {% for skill in skills %}
+                <span
+                    style="background: #334155; padding: 0.5rem 1rem; border-radius: 50px; border: 1px solid var(--border);">
+                    {{ skill.name }} - {{ skill.level }}%
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+        <div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Experience</h2>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                {% for exp in experiences %}
+                <div style="border-left: 2px solid var(--primary); padding-left: 1.5rem; position: relative;">
+                    <div
+                        style="position: absolute; width: 12px; height: 12px; background: var(--primary); border-radius: 50%; left: -7px; top: 8px;">
+                    </div>
+                    <h4 style="color: white; font-size: 1.1rem;">{{ exp.position }} @ {{ exp.company }}</h4>
+                    <p style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">
+                        {{ exp.start_date }} - {% if exp.end_date %}{{ exp.end_date }}{% else %}Present{% endif %}
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                        {{ exp.description }}
+                    </p>
+                </div>
+                {% empty %}
+                <p style="color: var(--text-muted);">No experience listed.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Portfolio{% endblock %}
+
+{% block content %}
+<div style="padding: 2rem 0;">
+    <h2 style="font-size: 2rem; margin-bottom: 2rem;">Admin <span style="color: var(--primary);">Dashboard</span></h2>
+
+    <div style="background: var(--card-bg); border-radius: 15px; border: 1px solid var(--border); overflow: hidden;">
+        <div
+            style="padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="font-size: 1.2rem;">Recent Contact Messages</h3>
+            <span style="background: var(--primary); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">
+                {{ contacts.count }} Total
+            </span>
+        </div>
+
+        <div style="padding: 0;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: rgba(255,255,255,0.05); text-align: left;">
+                        <th style="padding: 1rem;">Name</th>
+                        <th style="padding: 1rem;">Email</th>
+                        <th style="padding: 1rem;">Subject</th>
+                        <th style="padding: 1rem;">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contact in contacts %}
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 1rem; color: white;">{{ contact.name }}</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">{{ contact.email }}</td>
+                        <td style="padding: 1rem; color: white;">{{ contact.subject }}</td>
+                        <td style="padding: 1rem; color: var(--text-muted); font-size: 0.8rem;">
+                            {{ contact.created_at|date:"M d, Y" }}
+                        </td>
+                    </tr>
+                    <tr style="background: rgba(0,0,0,0.2);">
+                        <td colspan="4"
+                            style="padding: 1rem; color: var(--text-muted); font-size: 0.9rem; font-style: italic;">
+                            "{{ contact.message }}"
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="padding: 2rem; text-align: center; color: var(--text-muted);">No messages
+                            found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div
+        style="margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+        <a href="/admin/Portfolio/project/add/"
+            style="background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid var(--border); text-align: center; transition: transform 0.3s;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">🚀</div>
+            <h4 style="color: white;">Add Project</h4>
+        </a>
+        <a href="/admin/Portfolio/skill/add/"
+            style="background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid var(--border); text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">🛠️</div>
+            <h4 style="color: white;">Add Skill</h4>
+        </a>
+        <a href="/admin/Portfolio/experience/add/"
+            style="background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid var(--border); text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">💼</div>
+            <h4 style="color: white;">Add Experience</h4>
+        </a>
+    </div>
+</div>
+{% endblock %}
